@@ -1,0 +1,99 @@
+const github = 'https://github.com/Vipul-2906';
+
+export const projects = [
+  {
+    id: 'securesphere',
+    name: 'SecureSphere',
+    category: 'devops',
+    label: 'DEVSECOPS',
+    description: 'An eight-stage verification platform for the software supply chain.',
+    summary: 'SecureSphere records evidence from source through runtime and applies release policies before a workload can be admitted to Kubernetes.',
+    highlights: [
+      'Tracks evidence for source, dependencies, SBOMs, builds, signing, containers, deployment, and runtime.',
+      'Checks the exact image digest at admission and correlates Falco events with deployed workloads.',
+      'Includes a separate workspace for static repository assessment and a read-only demo of a sample report.',
+    ],
+    stack: ['Python', 'Kubernetes', 'Cosign', 'Falco'],
+    repository: `${github}/SecureSphere`,
+    demo: 'https://securesphere.sopm-console.duckdns.org/demo/',
+    demoLabel: 'Open demo · Google sign-in',
+  },
+  {
+    id: 'sopm',
+    name: 'Serverless Process Manager',
+    category: 'devops',
+    label: 'CLOUD INFRASTRUCTURE',
+    description: 'An asynchronous job platform with a web console and composable workflows.',
+    summary: 'SOPM accepts JSON requests, queues them as function jobs, and exposes their status and results in a web console.',
+    highlights: [
+      'Uses PostgreSQL to claim work, track job leases, and retry jobs interrupted during execution.',
+      'Runs a catalog of 80 local operations and supports saved workflows of up to five steps.',
+      'Provides Docker Compose and local Kubernetes deployments, with a public console for sample jobs.',
+    ],
+    stack: ['Python', 'Flask', 'PostgreSQL', 'Docker'],
+    repository: `${github}/ML-Enabled-Serverless-Operating-System-Process-Manager-SOPM-`,
+    demo: 'https://sopm-console.duckdns.org/',
+    demoLabel: 'Open live console',
+  },
+  {
+    id: 'finance',
+    name: 'Personal Finance Advisor',
+    category: 'full-stack',
+    label: 'FULL STACK · APPLIED ML',
+    description: 'A budgeting app with expense forecasting and savings goal insights.',
+    summary: 'The advisor brings transactions, budgets, and savings goals into a single dashboard with predictive analytics for planning ahead.',
+    highlights: [
+      'Tracks income, expenses, budgets, savings goals, and emergency funds.',
+      'Uses machine learning to estimate next-month spending and the likelihood of reaching a savings goal.',
+      'Includes a financial health dashboard and what-if analysis for spending decisions.',
+    ],
+    stack: ['Flask', 'MySQL', 'scikit-learn', 'XGBoost'],
+    repository: `${github}/Intelligent-Personal-Finance-Advisor-with-Predictive-Analytics`,
+  },
+  {
+    id: 'hostel',
+    name: 'Hostel Attendance System',
+    category: 'full-stack',
+    label: 'FULL STACK',
+    description: 'QR-based attendance and leave management for student housing.',
+    summary: 'The hostel system digitizes attendance and leave requests through separate views for students, wardens, parents, and administrators.',
+    highlights: [
+      'Supports QR-based check-ins and attendance records.',
+      'Organizes student leave requests and warden review in a web workflow.',
+      'Uses Express and MongoDB to manage users, hostels, rooms, and attendance data.',
+    ],
+    stack: ['Node.js', 'Express', 'MongoDB', 'JavaScript'],
+    repository: `${github}/QR-based-Hostel-Attendance-and-Leave-Management`,
+  },
+];
+
+const secureStages = ['Source', 'Dependencies', 'SBOM', 'Build', 'Signing', 'Container', 'Deployment', 'Runtime'];
+
+export const projectArt = {
+  securesphere: `
+    <div class="art-grid"></div>
+    <div class="pipeline-preview">
+      <div class="preview-bar"><span class="preview-lights"><i></i><i></i><i></i></span><span>securesphere / release pipeline</span></div>
+      <div class="pipeline-body">
+        <div class="pipeline-heading"><div><small>SOFTWARE SUPPLY CHAIN</small><strong>Release verification</strong></div><span class="check-label">● Evidence ready</span></div>
+        <div class="pipeline-stages">${secureStages.map(stage => `<span><i>✓</i>${stage}</span>`).join('')}</div>
+        <div class="pipeline-footer">SOURCE <span></span> BUILD <span></span> ADMISSION <span></span> RUNTIME</div>
+      </div>
+    </div>`,
+  sopm: `
+    <div class="art-grid"></div>
+    <div class="console-preview"><div class="preview-bar"><span class="preview-lights"><i></i><i></i><i></i></span><span>sopm / console</span></div><img src="assets/sopm-console.png" alt="" loading="lazy" decoding="async"></div>`,
+  finance: `
+    <div class="art-grid"></div>
+    <div class="finance-preview">
+      <div class="preview-bar"><span class="preview-lights"><i></i><i></i><i></i></span><span>finance advisor / analytics</span></div>
+      <div class="finance-body"><div><small>MONTHLY OUTLOOK</small><strong>Spending forecast</strong></div><span class="forecast-label">↗ PROJECTED</span></div>
+      <div class="finance-chart"><i style="--bar:36%"></i><i style="--bar:51%"></i><i style="--bar:43%"></i><i style="--bar:67%"></i><i style="--bar:58%"></i><i style="--bar:79%"></i><i class="forecast" style="--bar:72%"></i><i class="forecast" style="--bar:87%"></i></div>
+    </div>`,
+  hostel: `
+    <div class="art-grid"></div>
+    <div class="hostel-preview">
+      <div class="preview-bar"><span class="preview-lights"><i></i><i></i><i></i></span><span>hostel / attendance</span></div>
+      <div class="hostel-body"><div><small>RESIDENCE MANAGEMENT</small><strong>Attendance &amp; leave</strong><div class="hostel-row"><i>✓</i> QR check-in</div><div class="hostel-row"><i>↗</i> Leave requests</div></div><div class="scan-preview"><span>⌗</span></div></div>
+    </div>`,
+};

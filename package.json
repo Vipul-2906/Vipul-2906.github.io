@@ -1,0 +1,10 @@
+{
+  "name": "vipul-kumar-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node preview.mjs",
+    "check": "node --check preview.mjs && node --check src/main.js && node --check src/projects.js && node --check src/sculpture.js"
+  }
+}

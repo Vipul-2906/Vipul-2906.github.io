@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0a10">
+    <meta name="description" content="Vipul Kumar is a student seeking software engineering and DevOps opportunities. Explore projects in cloud infrastructure, software supply chain security, and full-stack development.">
+    <title>Vipul Kumar — Student Developer | Software Engineering &amp; DevOps</title>
+    <link rel="icon" type="image/png" href="assets/icon.png" sizes="64x64">
+    <link rel="stylesheet" href="src/styles.css">
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="#top" aria-label="Vipul Kumar, home"><span class="brand-mark" aria-hidden="true"></span>Vipul Kumar<span class="brand-dot" aria-hidden="true">.</span></a>
+        <nav class="navigation" aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="button button-outline header-action" href="https://github.com/Vipul-2906" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow arrow-out" aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="shell hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow hero-kicker"><span class="signal" aria-hidden="true"></span>OPEN TO OPPORTUNITIES</p>
+          <h1 id="hero-title">Student<br>Developer<span class="accent">.</span></h1>
+          <p class="hero-description">I’m <strong>Vipul Kumar</strong>. I build backend and cloud projects and am seeking opportunities in software engineering and DevOps.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">Explore my work <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="button button-plain" href="#about">About me <span class="arrow arrow-out" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="hero-stage" aria-label="Interactive artwork">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <canvas class="stage-canvas" aria-hidden="true"></canvas>
+          <div class="stage-orbit stage-orbit-outer" aria-hidden="true"></div>
+          <div class="stage-orbit stage-orbit-inner" aria-hidden="true"></div>
+          <span class="stage-cross stage-cross-top" aria-hidden="true">+</span>
+          <span class="stage-cross stage-cross-bottom" aria-hidden="true">+</span>
+          <button class="sculpture-control" type="button" aria-label="Rotate sculpture" aria-describedby="sculpture-instructions">
+            <span class="sculpture-motion"><img class="sculpture" src="assets/orbit-sculpture.webp" width="1120" height="1120" fetchpriority="high" alt="" draggable="false"></span>
+          </button>
+          <span class="visually-hidden" id="sculpture-instructions">Drag left or right, use the arrow keys, or press Enter. Press Home to reset.</span>
+          <span class="stage-hint" aria-hidden="true"><span class="stage-hint-icon">⟷</span> <span data-stage-hint>DRAG TO EXPLORE</span></span>
+        </div>
+      </section>
+
+      <section class="shell section work" id="work" aria-labelledby="work-title">
+        <div class="work-header">
+          <div>
+            <p class="eyebrow section-kicker"><span aria-hidden="true"></span>PORTFOLIO</p>
+            <h2 id="work-title">Selected work<span class="accent">.</span></h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button type="button" data-filter="all" aria-pressed="true" aria-controls="project-grid">All work</button>
+            <button type="button" data-filter="devops" aria-pressed="false" aria-controls="project-grid">DevOps</button>
+            <button type="button" data-filter="full-stack" aria-pressed="false" aria-controls="project-grid">Full stack</button>
+          </div>
+        </div>
+        <p class="visually-hidden" id="filter-status" role="status"></p>
+        <div class="project-grid" id="project-grid"></div>
+        <noscript><p>Enable JavaScript for the interactive project cards, or browse the projects on <a href="https://github.com/Vipul-2906">GitHub</a>.</p></noscript>
+      </section>
+
+      <section class="shell section about" id="about" aria-labelledby="about-title">
+        <div class="about-copy">
+          <p class="eyebrow section-kicker"><span aria-hidden="true"></span>ABOUT ME</p>
+          <h2 id="about-title">From code<br>to production<span class="accent">.</span></h2>
+          <p>I’m a student focused on software engineering and DevOps. Through my projects, I’ve learned to build applications, automate deployments, and make systems easier to operate.</p>
+          <p>My projects range from asynchronous job processing to Kubernetes admission policies and data-driven web applications.</p>
+        </div>
+        <div class="skills" aria-label="Technical focus">
+          <article class="skill">
+            <span class="skill-icon" aria-hidden="true">⌘</span>
+            <div><h3>Cloud &amp; DevOps</h3><p>Docker, Kubernetes, CI/CD, deployment automation</p></div>
+          </article>
+          <article class="skill">
+            <span class="skill-icon skill-code" aria-hidden="true">&lt;/&gt;</span>
+            <div><h3>Backend engineering</h3><p>Python, Node.js, PostgreSQL, job queues, REST APIs</p></div>
+          </article>
+          <article class="skill">
+            <span class="skill-icon" aria-hidden="true">◇</span>
+            <div><h3>Software supply chain</h3><p>SBOMs, image provenance, release policy, runtime monitoring</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell section contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow section-kicker"><span aria-hidden="true"></span>CONTACT</p>
+            <h2 id="contact-title">Get in touch<span class="accent">.</span></h2>
+            <p>I’d like to hear about opportunities to contribute to a software engineering or DevOps team.</p>
+          </div>
+          <address class="contact-details">
+            <a class="contact-link" href="mailto:vipulkumar5580@gmail.com">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">vipulkumar5580@gmail.com</span>
+              <span class="arrow arrow-out" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-link" href="tel:+917452854830">
+              <span class="contact-label">Phone</span>
+              <span class="contact-value">+91-7452854830</span>
+              <span class="arrow arrow-out" aria-hidden="true">↗</span>
+            </a>
+            <div class="contact-socials">
+              <a class="button button-outline" href="https://www.linkedin.com/in/vipul-kumar-4b2426251/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow arrow-out" aria-hidden="true">↗</span></a>
+              <a class="button button-outline" href="https://github.com/Vipul-2906" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow arrow-out" aria-hidden="true">↗</span></a>
+            </div>
+          </address>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell footer">
+      <a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true"></span>Vipul Kumar<span class="brand-dot" aria-hidden="true">.</span></a>
+      <a class="footer-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+
+    <dialog class="project-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-inner">
+        <form method="dialog"><button class="close-dialog" value="close" aria-label="Close project" autofocus>×</button></form>
+        <div class="dialog-art" aria-hidden="true"></div>
+        <div class="dialog-body">
+          <p class="eyebrow section-kicker" id="dialog-category"></p>
+          <h2 id="dialog-title"></h2>
+          <p id="dialog-summary"></p>
+          <ul class="dialog-highlights" id="dialog-highlights"></ul>
+          <ul class="tags" id="dialog-tags" aria-label="Technologies"></ul>
+          <div class="dialog-actions" id="dialog-actions"></div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

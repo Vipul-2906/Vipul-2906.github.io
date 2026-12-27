@@ -1,0 +1,138 @@
+import { projects, projectArt } from './projects.js';
+import { enableSculpture } from './sculpture.js';
+
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const grid = document.querySelector('#project-grid');
+const dialog = document.querySelector('.project-dialog');
+const filters = Array.from(document.querySelectorAll('[data-filter]'));
+const filterStatus = document.querySelector('#filter-status');
+
+function element(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+
+function createArt(project) {
+  const art = element('div', `project-art art-${project.id}`);
+  art.setAttribute('aria-hidden', 'true');
+  art.innerHTML = projectArt[project.id];
+  return art;
+}
+
+function createTags(stack) {
+  return stack.map(technology => element('li', 'tag', technology));
+}
+
+function createCard(project) {
+  const article = element('article', 'project-card');
+  article.dataset.category = project.category;
+  const preview = element('div', 'project-button');
+  const info = element('div', 'project-info');
+  const title = element('h3', 'project-name', project.name);
+  const arrow = element('span', 'project-arrow arrow-out', '↗');
+  const tags = element('ul', 'tags');
+  const trigger = element('button', 'project-hit');
+
+  arrow.setAttribute('aria-hidden', 'true');
+  tags.setAttribute('aria-label', 'Technologies');
+  tags.append(...createTags(project.stack));
+  info.append(
+    element('p', 'project-category', project.label),
+    title,
+    arrow,
+    element('p', 'project-description', project.description),
+    tags,
+  );
+
+  trigger.type = 'button';
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-label', `View ${project.name} case study`);
+  trigger.addEventListener('click', () => openProject(project));
+  preview.append(createArt(project), info, trigger);
+  article.append(preview);
+  return article;
+}
+
+function projectLink(label, href, primary = false) {
+  const link = element('a', `button ${primary ? 'button-primary' : 'button-outline'}`, label);
+  const arrow = element('span', 'arrow arrow-out', '↗');
+  arrow.setAttribute('aria-hidden', 'true');
+  link.append(arrow);
+  link.href = href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
+function openProject(project) {
+  dialog.querySelector('.dialog-art').replaceChildren(createArt(project));
+  dialog.querySelector('#dialog-category').textContent = project.label;
+  dialog.querySelector('#dialog-title').textContent = project.name;
+  dialog.querySelector('#dialog-summary').textContent = project.summary;
+  dialog.querySelector('#dialog-highlights').replaceChildren(...project.highlights.map(highlight => element('li', '', highlight)));
+  dialog.querySelector('#dialog-tags').replaceChildren(...createTags(project.stack));
+
+  const links = [projectLink('View source', project.repository, !project.demo)];
+  if (project.demo) links.unshift(projectLink(project.demoLabel, project.demo, true));
+  dialog.querySelector('#dialog-actions').replaceChildren(...links);
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+const cards = projects.map(createCard);
+grid.append(...cards);
+
+function filterProjects(selected) {
+  if (selected.getAttribute('aria-pressed') === 'true') return;
+  filters.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+  const visibleCards = cards.filter(card => {
+    card.hidden = selected.dataset.filter !== 'all' && card.dataset.category !== selected.dataset.filter;
+    return !card.hidden;
+  });
+  filterStatus.textContent = `Showing ${visibleCards.length} projects`;
+  if (motionPreference.matches) return;
+  visibleCards.forEach((card, index) => card.animate(
+    [{ opacity: .6, transform: 'translateY(7px)' }, { opacity: 1, transform: 'none' }],
+    { duration: 250, delay: index * 28, easing: 'ease-out' },
+  ));
+}
+
+filters.forEach(button => button.addEventListener('click', () => filterProjects(button)));
+
+let pressedBackdrop = false;
+dialog.addEventListener('pointerdown', event => { pressedBackdrop = event.target === dialog; });
+dialog.addEventListener('click', event => {
+  if (pressedBackdrop && event.target === dialog) dialog.close();
+  pressedBackdrop = false;
+});
+
+const navigation = Array.from(document.querySelectorAll('.navigation a'));
+const navigationSections = navigation.map(link => document.querySelector(link.hash));
+
+function markSection() {
+  const headerBottom = document.querySelector('.site-header').getBoundingClientRect().bottom;
+  const atBottom = scrollY > 0 && Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight;
+  const current = atBottom
+    ? navigationSections.at(-1)
+    : navigationSections.findLast(section => section.getBoundingClientRect().top <= headerBottom + 66);
+  navigation.forEach(link => {
+    if (current && link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+let navigationFrame = 0;
+function queueSectionUpdate() {
+  if (navigationFrame) return;
+  navigationFrame = requestAnimationFrame(() => {
+    markSection();
+    navigationFrame = 0;
+  });
+}
+
+window.addEventListener('scroll', queueSectionUpdate, { passive: true });
+window.addEventListener('resize', queueSectionUpdate);
+markSection();
+enableSculpture(document.querySelector('.hero-stage'), motionPreference);
