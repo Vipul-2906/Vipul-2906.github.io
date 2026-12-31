@@ -49,6 +49,8 @@ export const projects = [
     ],
     stack: ['Flask', 'MySQL', 'scikit-learn', 'XGBoost'],
     repository: `${github}/Intelligent-Personal-Finance-Advisor-with-Predictive-Analytics`,
+    demo: 'https://finance.sopm-console.duckdns.org/',
+    demoLabel: 'Open live app',
   },
   {
     id: 'hostel',
