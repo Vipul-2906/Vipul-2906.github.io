@@ -29,6 +29,7 @@ function createCard(project) {
   const article = element('article', 'project-card');
   article.dataset.category = project.category;
   const preview = element('div', 'project-button');
+  const content = element('div', 'project-content');
   const info = element('div', 'project-info');
   const title = element('h3', 'project-name', project.name);
   const arrow = element('span', 'project-arrow arrow-out', '↗');
@@ -50,20 +51,37 @@ function createCard(project) {
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.setAttribute('aria-label', `View ${project.name} case study`);
   trigger.addEventListener('click', () => openProject(project));
-  preview.append(createArt(project), info, trigger);
+  content.append(createArt(project), info, trigger);
+  preview.append(content);
+
+  const links = createProjectLinks(project);
+  if (links.length) {
+    const actions = element('div', 'project-actions');
+    actions.append(...links);
+    preview.append(actions);
+  }
+
   article.append(preview);
   return article;
 }
 
-function projectLink(label, href, primary = false) {
+function projectLink(project, label, href, primary = false) {
   const link = element('a', `button ${primary ? 'button-primary' : 'button-outline'}`, label);
   const arrow = element('span', 'arrow arrow-out', '↗');
   arrow.setAttribute('aria-hidden', 'true');
   link.append(arrow);
+  link.setAttribute('aria-label', `${label} — ${project.name}`);
   link.href = href;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   return link;
+}
+
+function createProjectLinks(project, demoLabel = 'Live') {
+  const links = [];
+  if (project.demo) links.push(projectLink(project, demoLabel, project.demo, true));
+  if (project.repository) links.push(projectLink(project, 'GitHub', project.repository, !project.demo));
+  return links;
 }
 
 function openProject(project) {
@@ -74,9 +92,7 @@ function openProject(project) {
   dialog.querySelector('#dialog-highlights').replaceChildren(...project.highlights.map(highlight => element('li', '', highlight)));
   dialog.querySelector('#dialog-tags').replaceChildren(...createTags(project.stack));
 
-  const links = [projectLink('View source', project.repository, !project.demo)];
-  if (project.demo) links.unshift(projectLink(project.demoLabel, project.demo, true));
-  dialog.querySelector('#dialog-actions').replaceChildren(...links);
+  dialog.querySelector('#dialog-actions').replaceChildren(...createProjectLinks(project, project.demoLabel));
   dialog.showModal();
   dialog.scrollTop = 0;
 }
