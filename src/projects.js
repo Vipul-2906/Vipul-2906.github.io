@@ -134,24 +134,6 @@ export const projects = [
     repository: `${github}/Automated-Class-Timetable-Scheduler`,
     previewSteps: ['Assignments', 'Resolve conflicts', 'Timetable'],
   },
-  {
-    id: 'portfolio-site',
-    name: 'Developer Portfolio',
-    categories: ['web'],
-    label: 'FRONTEND',
-    description: 'A responsive project portfolio with a WebGL hero and filterable case studies.',
-    summary: 'This site brings together technical case studies, source repositories, and public demos in a static portfolio hosted on GitHub Pages.',
-    highlights: [
-      'Combines a pointer-responsive WebGL background with a draggable, keyboard-controlled sculpture.',
-      'Lets visitors browse projects across overlapping categories and open case study dialogs.',
-      'Includes responsive layouts and support for reduced-motion preferences.',
-    ],
-    stack: ['JavaScript', 'CSS', 'WebGL', 'GitHub Pages'],
-    repository: `${github}/Vipul-2906.github.io`,
-    demo: 'https://vipul-2906.github.io/',
-    demoLabel: 'Open portfolio',
-    previewSteps: ['Explore', 'Filter', 'Read case studies'],
-  },
 ];
 
 const secureStages = ['Source', 'Dependencies', 'SBOM', 'Build', 'Signing', 'Container', 'Deployment', 'Runtime'];

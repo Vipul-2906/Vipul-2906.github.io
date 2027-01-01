@@ -116,7 +116,6 @@ h1, h2, h3, p { margin: 0; }
 .art-mathdsl { --art-color: #9ecaff; background: radial-gradient(ellipse at 65% 95%, #2f4d82, transparent 69%), #171d35; }
 .art-botnet-detection { --art-color: #ffb4be; background: radial-gradient(ellipse at 65% 95%, #773747, transparent 69%), #2d1924; }
 .art-timetable { --art-color: #a9e6d4; background: radial-gradient(ellipse at 65% 95%, #2b625e, transparent 69%), #122e2b; }
-.art-portfolio-site { --art-color: #d2b4ff; background: radial-gradient(ellipse at 65% 95%, #654594, transparent 69%), #221637; }
 .art-grid { position: absolute; z-index: -1; inset: 0; opacity: .55; background: linear-gradient(#ffffff17 1px, transparent 1px), linear-gradient(90deg, #ffffff17 1px, transparent 1px); background-size: 25px 25px; mask-image: linear-gradient(120deg, #000 0, transparent 93%); }
 .project-art > :is(.pipeline-preview, .console-preview, .finance-preview, .hostel-preview, .flow-preview) { position: absolute; top: 14%; left: 12%; width: 76%; overflow: hidden; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--art-color) 39%, transparent); box-shadow: 0 15px 34px #07041083; background: #10101b; transform: perspective(850px) rotateX(8deg) rotateY(-7deg); transition: transform .5s var(--ease); }
 .project-art > .flow-preview { top: 20%; left: 9%; width: 82%; }
