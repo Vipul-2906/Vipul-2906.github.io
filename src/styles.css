@@ -92,7 +92,7 @@ h1, h2, h3, p { margin: 0; }
 
 .section { scroll-margin-top: 94px; border-top: 1px solid var(--line); }
 .work { padding: 36px 0 70px; }
-.work-header { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 27px; }
+.work-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 27px; }
 .section-kicker { color: var(--accent-bright); }
 .section-kicker > span { width: 15px; height: 1px; background: var(--accent); }
 .section h2 { margin-top: 12px; font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif; font-size: clamp(43px, 4.3vw, 65px); font-weight: 710; line-height: .99; letter-spacing: -.061em; }
@@ -216,7 +216,7 @@ h1, h2, h3, p { margin: 0; }
   .hero-stage { width: min(100%, 440px); margin: -9px auto 15px; }
   .section { scroll-margin-top: 75px; }
   .work { padding-block: 30px 48px; }
-  .work-header { flex-wrap: wrap; gap: 16px; margin-bottom: 17px; }
+  .work-header { gap: 16px; margin-bottom: 17px; }
   .filters { gap: 2px; }
   .filters button { padding-inline: 10px; }
   .project-grid { gap: 13px; }

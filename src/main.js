@@ -27,7 +27,6 @@ function createTags(stack) {
 
 function createCard(project) {
   const article = element('article', 'project-card');
-  article.dataset.category = project.category;
   const preview = element('div', 'project-button');
   const content = element('div', 'project-content');
   const info = element('div', 'project-info');
@@ -97,25 +96,34 @@ function openProject(project) {
   dialog.scrollTop = 0;
 }
 
-const cards = projects.map(createCard);
-grid.append(...cards);
+const cards = projects.map(project => ({ project, card: createCard(project) }));
+grid.append(...cards.map(({ card }) => card));
 
-function filterProjects(selected) {
-  if (selected.getAttribute('aria-pressed') === 'true') return;
+function matchesFilter(project, filter) {
+  if (filter === 'all') return true;
+  if (filter === 'featured') return project.featured === true;
+  return project.categories.includes(filter);
+}
+
+function filterProjects(selected, animate = false) {
   filters.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
-  const visibleCards = cards.filter(card => {
-    card.hidden = selected.dataset.filter !== 'all' && card.dataset.category !== selected.dataset.filter;
+  const visibleCards = cards.filter(({ project, card }) => {
+    card.hidden = !matchesFilter(project, selected.dataset.filter);
     return !card.hidden;
   });
-  filterStatus.textContent = `Showing ${visibleCards.length} projects`;
-  if (motionPreference.matches) return;
-  visibleCards.forEach((card, index) => card.animate(
+  const count = visibleCards.length;
+  filterStatus.textContent = `Showing ${count} ${count === 1 ? 'project' : 'projects'}`;
+  if (!animate || motionPreference.matches) return;
+  visibleCards.forEach(({ card }, index) => card.animate(
     [{ opacity: .6, transform: 'translateY(7px)' }, { opacity: 1, transform: 'none' }],
     { duration: 250, delay: index * 28, easing: 'ease-out' },
   ));
 }
 
-filters.forEach(button => button.addEventListener('click', () => filterProjects(button)));
+filterProjects(filters.find(button => button.getAttribute('aria-pressed') === 'true'));
+filters.forEach(button => button.addEventListener('click', () => {
+  if (button.getAttribute('aria-pressed') !== 'true') filterProjects(button, true);
+}));
 
 let pressedBackdrop = false;
 dialog.addEventListener('pointerdown', event => { pressedBackdrop = event.target === dialog; });

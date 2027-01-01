@@ -4,7 +4,8 @@ export const projects = [
   {
     id: 'securesphere',
     name: 'SecureSphere',
-    category: 'devops',
+    categories: ['devops', 'security'],
+    featured: true,
     label: 'DEVSECOPS',
     description: 'An eight-stage verification platform for the software supply chain.',
     summary: 'SecureSphere records evidence from source through runtime and applies release policies before a workload can be admitted to Kubernetes.',
@@ -21,13 +22,14 @@ export const projects = [
   {
     id: 'sopm',
     name: 'Serverless Process Manager',
-    category: 'devops',
+    categories: ['devops', 'machine-learning'],
+    featured: true,
     label: 'CLOUD INFRASTRUCTURE',
     description: 'An asynchronous job platform with a web console and composable workflows.',
     summary: 'SOPM accepts JSON requests, queues them as function jobs, and exposes their status and results in a web console.',
     highlights: [
       'Uses PostgreSQL to claim work, track job leases, and retry jobs interrupted during execution.',
-      'Runs a catalog of 80 local operations and supports saved workflows of up to five steps.',
+      'Runs 80 local operations, including language detection and sentiment analysis, and supports saved workflows of up to five steps.',
       'Provides Docker Compose and local Kubernetes deployments, with a public console for sample jobs.',
     ],
     stack: ['Python', 'Flask', 'PostgreSQL', 'Docker'],
@@ -38,7 +40,8 @@ export const projects = [
   {
     id: 'finance',
     name: 'Personal Finance Advisor',
-    category: 'full-stack',
+    categories: ['full-stack', 'machine-learning'],
+    featured: true,
     label: 'FULL STACK · APPLIED ML',
     description: 'A budgeting app with expense forecasting and savings goal insights.',
     summary: 'The advisor brings transactions, budgets, and savings goals into a single dashboard with predictive analytics for planning ahead.',
@@ -55,7 +58,7 @@ export const projects = [
   {
     id: 'hostel',
     name: 'Hostel Attendance System',
-    category: 'full-stack',
+    categories: ['full-stack'],
     label: 'FULL STACK',
     description: 'QR-based attendance and leave management for student housing.',
     summary: 'The hostel system digitizes attendance and leave requests through separate views for students, wardens, parents, and administrators.',
