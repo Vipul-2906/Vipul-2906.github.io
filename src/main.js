@@ -17,7 +17,16 @@ function element(tag, className, content) {
 function createArt(project) {
   const art = element('div', `project-art art-${project.id}`);
   art.setAttribute('aria-hidden', 'true');
-  art.innerHTML = projectArt[project.id];
+  if (project.previewSteps) {
+    const preview = element('div', 'flow-preview');
+    const header = element('div', 'preview-bar', project.name);
+    const steps = element('ol', 'flow-steps');
+    steps.append(...project.previewSteps.map(step => element('li', 'flow-step', step)));
+    preview.append(header, steps);
+    art.append(element('div', 'art-grid'), preview);
+  } else {
+    art.innerHTML = projectArt[project.id];
+  }
   return art;
 }
 

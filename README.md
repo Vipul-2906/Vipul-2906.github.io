@@ -1,6 +1,6 @@
 # Vipul Kumar’s portfolio
 
-A responsive portfolio for Vipul Kumar, a student seeking software engineering and DevOps opportunities. It features SecureSphere, Serverless Process Manager, Personal Finance Advisor, and Hostel Attendance System.
+A responsive portfolio for Vipul Kumar, a student seeking software engineering and DevOps opportunities. The Projects section highlights selected work and lets visitors browse the public project catalog by category.
 
 ## Preview
 
