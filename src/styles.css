@@ -112,7 +112,6 @@ h1, h2, h3, p { margin: 0; }
 .art-sopm { --art-color: #99cfff; background: radial-gradient(ellipse at 71% 96%, #2163ab, transparent 69%), linear-gradient(135deg, #102044, #111b38); }
 .art-finance { --art-color: #91e4c0; background: radial-gradient(ellipse at 64% 90%, #236c58, transparent 65%), linear-gradient(130deg, #142f2c, #0b221e); }
 .art-hostel { --art-color: #ffc796; background: radial-gradient(ellipse at 66% 90%, #855038, transparent 63%), linear-gradient(130deg, #49312c, #261c26); }
-.art-goal-tracker { --art-color: #f5d291; background: radial-gradient(ellipse at 65% 95%, #775422, transparent 69%), #282117; }
 .art-mathdsl { --art-color: #9ecaff; background: radial-gradient(ellipse at 65% 95%, #2f4d82, transparent 69%), #171d35; }
 .art-botnet-detection { --art-color: #ffb4be; background: radial-gradient(ellipse at 65% 95%, #773747, transparent 69%), #2d1924; }
 .art-timetable { --art-color: #a9e6d4; background: radial-gradient(ellipse at 65% 95%, #2b625e, transparent 69%), #122e2b; }

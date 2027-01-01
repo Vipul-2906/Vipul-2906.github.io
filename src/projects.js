@@ -71,22 +71,6 @@ export const projects = [
     repository: `${github}/QR-based-Hostel-Attendance-and-Leave-Management`,
   },
   {
-    id: 'goal-tracker',
-    name: 'Goal Tracker',
-    categories: ['web'],
-    label: 'FULL STACK',
-    description: 'An employee goal tracker with progress dashboards and manager reviews.',
-    summary: 'Goal Tracker gives employees a place to record and track goals, and gives managers a dashboard for reviewing submitted goal sheets.',
-    highlights: [
-      'Employees track quarterly progress and submit their goal sheets for review.',
-      'Managers can assign shared goals and approve or return submitted sheets.',
-      'Role-specific dashboards surface progress trends and submission activity.',
-    ],
-    stack: ['JavaScript', 'Node.js', 'Express', 'MongoDB'],
-    repository: `${github}/Goal-Tracker`,
-    previewSteps: ['Set goals', 'Track progress', 'Review'],
-  },
-  {
     id: 'mathdsl',
     name: 'MathDSL Compiler Workbench',
     categories: ['systems'],

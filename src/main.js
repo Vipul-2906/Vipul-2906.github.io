@@ -1,4 +1,4 @@
-import { projects, projectArt } from './projects.js';
+import { projects, projectArt } from './projects.js?v=bcef7e9fd3eb';
 import { enableSculpture } from './sculpture.js';
 
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
